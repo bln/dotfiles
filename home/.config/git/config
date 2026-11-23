@@ -38,3 +38,5 @@
 [alias]
 	s = status -sb
 	l = log --oneline --graph --decorate -20
+[credential "https://github.tools.sap"]
+	helper = !gh auth git-credential

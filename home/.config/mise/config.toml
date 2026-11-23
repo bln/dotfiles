@@ -1,6 +1,6 @@
 #:schema https://mise.jdx.dev/schema/mise.json
 
-min_version = "2026.11.8"
+min_version = "2026.11.12"
 
 [settings]
 lockfile = true
@@ -58,11 +58,11 @@ manifest = "git"
 "brew:eza" = "latest"
 "brew:fd" = "latest"
 "brew:fzf" = "latest"
-"brew:gh" = "latest"
 "brew:git" = "latest"
+"brew:gh" = "latest"
 "brew:jq" = "latest"
-"brew:mole" = "latest"
 "brew:ripgrep" = "latest"
+"brew:mole" = "latest"
 "brew:rtk" = "latest"
 "brew:shellcheck" = "latest"
 "brew:starship" = "latest"
@@ -71,7 +71,6 @@ manifest = "git"
 "brew:zsh-syntax-highlighting" = "latest"
 "brew-cask:font-jetbrains-mono-nerd-font" = "latest"
 "brew-cask:ghostty" = "latest"
-"brew-cask:zed" = "latest"
 
 [bootstrap.settings.macos.dock]
 tilesize = 48
@@ -115,9 +114,11 @@ run = [
 run = [
   "mise self-update --yes",
   "mise bootstrap --upgrade --prune-dotfiles --yes",
+  "uv python upgrade",
   "claude update",
   "pi update --all",
   "codex update",
+  "mise audit",
 ]
 
 [tasks."global:cleanup"]
