@@ -1,42 +1,40 @@
 [user]
-	useConfigOnly = true
+  useConfigOnly = true
 
 [include]
-	path = ~/.config/git/identity-personal
-	path = ~/.config/git/identity-local
+   path = ~/.config/git/identity-personal
+   path = ~/.config/git/identity-local
 
 [core]
-	autocrlf = input
-
-[init]
-	defaultBranch = main
-
-[fetch]
-	prune = true
-
-[pull]
-	rebase = true
+  autocrlf = input
 
 [push]
-	default = current
-	autoSetupRemote = true
+  default = current
+  autoSetupRemote = true
 
 [rebase]
-	autoStash = true
+  autoStash = true
 
 [merge]
-	conflictstyle = zdiff3
-	ff = only
+  conflictStyle = zdiff3
+  ff = only
 
 [diff]
-	algorithm = histogram
-	colorMoved = default
+  algorithm = histogram
+  colorMoved = default
+  mnemonicPrefix = true
+
+[rerere]
+  enabled = true
+  autoupdate = false
 
 [commit]
-	verbose = true
+  verbose = true
 
 [alias]
-	s = status -sb
-	l = log --oneline --graph --decorate -20
+  s = status -sb
+  l = log --oneline --graph --decorate -20
+  lg = log --oneline --graph --decorate --all
+
 [credential "https://github.tools.sap"]
 	helper = !gh auth git-credential

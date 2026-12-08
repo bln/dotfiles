@@ -1,21 +1,11 @@
 #:schema https://mise.jdx.dev/schema/mise.json
 
-min_version = "2026.11.12"
+min_version = "2026.12.4"
 
 [settings]
 lockfile = true
 lockfile_platforms = ["macos-arm64"]
-disable_backends = [
-  "asdf",
-  "conda",
-  "dotnet",
-  "forgejo",
-  "gem",
-  "gitlab",
-  "s3",
-  "ubi",
-  "vfox",
-]
+enable_backends = ["core", "aqua"]
 
 dotfiles.root = "{{ config_source | canonicalize | dirname }}/../../.." #<repo>
 
@@ -72,6 +62,9 @@ manifest = "git"
 "brew-cask:font-jetbrains-mono-nerd-font" = "latest"
 "brew-cask:ghostty" = "latest"
 
+[bootstrap.macos]
+command_line_tools = true
+
 [bootstrap.settings.macos.dock]
 tilesize = 48
 autohide = true
@@ -124,6 +117,6 @@ run = [
 [tasks."global:cleanup"]
 run = [
   "mise prune --yes",
-  "mise bootstrap packages prune --manager brew-cask --force --yes",
+  "mise bootstrap packages prune --manager brew-cask --zap --force --yes",
   "mise bootstrap packages prune --yes",
 ]
